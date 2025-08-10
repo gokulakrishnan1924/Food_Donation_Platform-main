@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Share - Food donation App</title>
+    <link rel="icon" href="./images/icon_3.png">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+        <!-- header -->
+    <header><img src="./images/icon_2.png" alt=""><p>We Share</p></header>
+
+    <!-- side- bar -->
+    
+    <div id="side-bar" class="side-bar-show">
+        <h3>Notifications</h3>
+        <ul id="notify-list"></ul>
+    </div>
+        
+    <!-- sections - container -->
+    
+    <section id="main-content">        <!-- starts -->
+         
+        <!-- section-1   ** donation **-->
+
+        <section  id="section-1" class="section-1">
+            
+            <form action="submit">
+                <h3>Try To Fill Hearts</h3>
+                <label for="name">name <span>*</span></label>
+                <input type="text" required class="tex" id="name">
+                <label for="org">organization name</label>
+                <input type="text" class="tex" placeholder="optional" id="org_name">
+                <!--    <label for="city">select city<span>*</span></label>
+                    <select name="city" id="cities" class="tex">
+                    <option value="">select city</option>
+                    <option value="chennai">chennai</option>
+                    <option value="thanjavur">thanjavur</option>
+                </select> -->
+                <label for="mobile">contact no<span>*</span></label>
+                <input type="tel" required class="tex" value="+91 " id="mobile_no">
+                <label for="food-title">Food-Title<span>*</span></label>
+                <input type="text" class="tex" id="food_title">
+                <label for="food-description">Food-description<span>*</span></label>
+                <textarea class="tex-area" id="food_desc"></textarea>
+                <label for="address" >address<span>*</span></label>
+                <textarea class="tex-area" id="address"></textarea>
+                <label for="comments">comments</label>
+                <textarea class="tex-area" id="comments" placeholder="optional"></textarea>
+                <button id="submit_btn" type="button" onclick="submit_info()">post</button>
+                <span id="warning">Fill All required feilds</span>
+            </form>
+        </section>
+
+        
+        
+         <!-- section-3  ** receive **-->
+        
+         <section id="section-3" class="section-3" > 
+            <ul id="food_list">
+                <h3>Active Donations</h3>
+                <li>
+                    <p>Food provider : <span>Arjun</span></p>
+                    <p>Food Title : <span>Meals</span></p>
+                    <p>Contact no : <span>+91 987654321</span></p>
+                    <summary >
+                        <details>
+                         <span>
+                            <label for="address">Address :</label>
+                            <p>501,7th street,thiruchur,thirunelveli</p>
+                         </span>
+                         <span>
+                            <label for="food Food-description">Food description:</label>
+                            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Earum expedita sint ut optio! Quod inve</p>
+                         </span>
+                         <span>
+                            <label for="comments">Comments :</label>
+                            <p>none</p>
+                        </span>
+                        </details>
+                    </summary>
+                </li>
+            </ul>
+        </section>              
+        
+        <!--   section-4   ** profile **-->
+
+        <section id="section-4" class="section-4">
+            <div class="profile-content">
+                <div class="profile-">
+                <div class="profile-img"></div>
+                <h3>Arjun</h3>
+                </div>
+                <div class="profile-info">
+                    <p>Profile Type: <span>Donar</span></p>
+                    <p>Total donations :<span>5</span></p>
+                    <p>joined date : <span>12.3.2024</span></p>
+                    <p>Contact: <span>+91987654321</span></p>            
+                </div>
+                <a href="">Log out</a>  
+            </div>
+        </section>
+
+        <!-- section-2    ** home **-->
+        
+        <section id="section-2" class="section-2" >
+            <!-- banner  -->
+            <div class="banner">
+                <section>        
+                        <h3>Let's help needy</h3>
+                        <div>
+                            <p>your extra food can be <br>someone's hope</p>
+                        </div>
+                        <button onclick="show_donate_page()">Donate</button>
+                </section>
+                <img src="./images/banner_img.jpeg" alt="">
+            </div>
+            <div class="banner-2">
+                <h1 id="h1">Be The Reason <br>Someone Smiles Today!</h1>
+                <section><p>This is an platform where you can Donate Food To needy <br>
+                Be grateful to be a volunteer </p>
+                <button onclick="show_receive_page()">Be Volunteer</button></section>
+               
+            </div>
+            <h1 id="desktop-veiw-warning">Currently This Site Only available for mobile devices </h1>
+        </section>
+
+        
+     </section>                       <!-- ends -->
+        
+    <!-- nav-bar -->
+    
+    <nav>
+        <i class="fa-solid fa-bars" id="notify-btn" ><span id="ico" class="ico"></span></i>
+        <i class="fa-solid fa-hand-holding-hand" id="donate-btn"></i>
+        <i class="fa-solid fa-house" id="home-btn"></i>
+        <i class="fa-solid fa-users-line" id="receive-btn"></i>
+        <i class="fa-solid fa-user" id="profile-btn"></i>
+    </nav>
+<script src="./script.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</body>
+</html>
